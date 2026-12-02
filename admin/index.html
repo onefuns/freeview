@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>쇼핑몰 프리뷰 편집</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#152541;font:14px/1.55 system-ui,"Malgun Gothic",sans-serif}
+    main{max-width:920px;margin:auto;padding:24px 16px 46px}header,.toolbar,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:18px}h3{font-size:14px}.muted{color:#53647d}
+    section{margin:16px 0;padding:17px;background:white;border:1px solid #dce5f1;border-radius:15px}
+    button,.action,input,select,textarea{font:inherit;border:1px solid #cbd7e7;border-radius:8px;background:white;color:inherit;padding:7px 9px}
+    button,.action{cursor:pointer;text-decoration:none}.primary{background:#1457c5;color:white;border-color:#1457c5}button:disabled{opacity:.45;cursor:default}
+    label{display:grid;gap:4px;font-size:13px;font-weight:650;min-width:0}input,textarea,select{min-width:0;width:100%;font-weight:400}input[type=checkbox]{width:auto;margin:0}
+    .check{display:flex;align-items:center;gap:6px}.fields{display:grid;gap:10px;margin-top:10px}.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+    details,.slide,.plan-editor{padding:10px;border:1px solid #dde6f3;border-radius:10px;background:#fbfdff}
+    details+details,.slide+.slide,.plan-editor+.plan-editor{margin-top:8px}summary{cursor:pointer;font-weight:700}.row p{margin-right:auto}
+    .list{margin:12px 0}.media-preview{max-width:160px;max-height:78px;border-radius:6px;object-fit:contain}.media-name{font-size:12px;overflow-wrap:anywhere}
+    #status{min-height:22px;padding-top:5px}.error{color:#b42318}#homeEditor[hidden]{display:none}.actions{display:flex;gap:5px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>쇼핑몰 프리뷰 편집</h1><p class="muted">변경 내용은 이 브라우저에 저장됩니다.</p></div>
+    <div class="actions"><button id="save" type="button" class="primary">저장 후 적용</button><button id="openPreview" type="button">쇼핑몰 보기 ↗</button></div>
+  </header>
+  <p id="status" role="status"></p>
+  <section>
+    <div class="columns">
+      <label>쇼핑몰 레이아웃 <select id="layout"><option value="test2">테스트2 · 홈 편집 가능</option><option value="test1">테스트1</option><option value="test3">테스트3</option></select></label>
+      <div id="logoFields"></div>
+    </div>
+  </section>
+  <section id="homeEditor">
+    <h2>테스트2 홈 섹션</h2>
+    <p class="muted">로고는 상단에 표시됩니다. 아래 목록의 순서가 쇼핑몰 홈에 반영됩니다.</p>
+    <div class="list" id="blocks"></div>
+    <div class="toolbar"><label>추가할 섹션<select id="blockType"></select></label><button type="button" id="addBlock">섹션 추가</button></div>
+  </section>
+  <section>
+    <div class="toolbar"><div><h2>상품 관리</h2><p class="muted">대표 이미지, 상세 이미지, 옵션과 가격을 수정합니다.</p></div><button type="button" id="addProduct">상품 추가</button></div>
+    <div class="list" id="products"></div>
+  </section>
+</main>
+<script src="../preview-editor.js"></script>
+<script src="../preview-products.js"></script>
+<script src="./editor.js"></script>
+</body>
+</html>
