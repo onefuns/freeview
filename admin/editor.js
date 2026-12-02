@@ -1,8 +1,14 @@
 (() => {
   const api = window.PreviewEditor;
+  if (!api || !Array.isArray(window.PreviewStock)) return;
   const get = id => document.getElementById(id);
   const draft = api.read() || api.defaults();
-  const uid = () => crypto.randomUUID();
+  const uid = () => {
+    if (globalThis.crypto?.randomUUID) return crypto.randomUUID();
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+  };
   let pendingUploads = 0;
 
   const create = (tag, text, className) => {
@@ -24,7 +30,9 @@
   };
   const fold = label => {
     const node = create('details');
-    node.append(create('summary', label));
+    const summary = create('summary', label);
+    summary.append(create('span', '편집', 'edit-label'));
+    node.append(summary);
     return node;
   };
   function status(message, error = false) {
@@ -249,8 +257,10 @@
     renderProducts(id);
   };
   get('save').onclick = save;
-  get('openPreview').onclick = () => { window.open('../#/', '_blank', 'noopener'); };
   renderBlocks();
   renderProducts();
   showLayout();
+  document.body.dataset.editorReady = 'true';
+  for (const id of ['save', 'blockType', 'addBlock', 'addProduct']) get(id).disabled = false;
+  status('기존 섹션과 상품을 불러왔습니다. 항목 오른쪽의 편집을 눌러 변경할 수 있습니다.');
 })();
