@@ -11,12 +11,22 @@
     section{margin:16px 0;padding:17px;background:white;border:1px solid #dce5f1;border-radius:15px}
     button,.action,input,select,textarea{font:inherit;border:1px solid #cbd7e7;border-radius:8px;background:white;color:inherit;padding:7px 9px}
     button,.action{cursor:pointer;text-decoration:none}.primary{background:#1457c5;color:white;border-color:#1457c5}button:disabled{opacity:.45;cursor:default}
+    .danger{color:#b42318;border-color:#efc8c4}
+    .deleted-product+.deleted-product{margin-top:8px}
     label{display:grid;gap:4px;font-size:13px;font-weight:650;min-width:0}input,textarea,select{min-width:0;width:100%;font-weight:400}input[type=checkbox]{width:auto;margin:0}
     .check{display:flex;align-items:center;gap:6px}.fields{display:grid;gap:10px;margin-top:10px}.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
     details,.slide,.plan-editor{padding:10px;border:1px solid #dde6f3;border-radius:10px;background:#fbfdff}
     details+details,.slide+.slide,.plan-editor+.plan-editor{margin-top:8px}summary{cursor:pointer;font-weight:700}.row p{margin-right:auto}
     summary .edit-label{float:right;margin-left:8px;color:#1457c5;font-size:12px}
-    .list{margin:12px 0}.media-preview{max-width:160px;max-height:78px;border-radius:6px;object-fit:contain}.media-name{font-size:12px;overflow-wrap:anywhere}
+    .item-thumbnails{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0 15px}
+    .item-thumbnails:empty{display:none}
+    .item-thumbnails img{display:block;width:70px;height:44px;object-fit:contain;border:1px solid #dce5f1;border-radius:7px;background:#f1f5fb}
+    .list{margin:12px 0}.media-preview{display:block;max-width:100%;max-height:154px;border-radius:7px;object-fit:contain}.media-name{font-size:12px;overflow-wrap:anywhere}
+    .media-open{justify-self:start;max-width:100%;border:1px solid #dce5f1;background:#f4f7fc;padding:6px}
+    .media-open[hidden]{display:none}
+    #imageDialog{width:min(92vw,760px);max-height:90vh;border:1px solid #dce5f1;border-radius:14px;padding:14px}
+    #imageDialog::backdrop{background:#10213aab}
+    #imageDialog img{display:block;max-width:100%;height:auto;margin:10px auto 0}
     #status{min-height:22px;padding-top:5px}.error{color:#b42318}#homeEditor[hidden]{display:none}.actions{display:flex;gap:5px;flex-wrap:wrap}
   </style>
 </head>
@@ -43,8 +53,13 @@
   <section>
     <div class="toolbar"><div><h2>상품 관리</h2><p class="muted">대표 이미지, 상세 이미지, 옵션과 가격을 수정합니다.</p></div><button type="button" id="addProduct" disabled>상품 추가</button></div>
     <div class="list" id="products"></div>
+    <details id="deletedProductsPanel" hidden><summary>삭제한 상품 <span id="deletedProductsCount"></span></summary><div id="deletedProducts" class="fields"></div></details>
   </section>
 </main>
+<dialog id="imageDialog" aria-labelledby="imageDialogTitle">
+  <div class="toolbar"><h2 id="imageDialogTitle">이미지 미리보기</h2><form method="dialog"><button>닫기</button></form></div>
+  <img id="imageDialogContent" alt="">
+</dialog>
 <script>
   if (location.pathname.endsWith('/admin')) {
     location.replace(location.pathname + '/' + location.search + location.hash);
@@ -59,6 +74,6 @@
 </script>
 <script src="../preview-editor.js?v=4.12.2-preview.4"></script>
 <script src="../preview-products.js?v=4.12.2-preview.4"></script>
-<script src="./editor.js?v=4.12.2-preview.4"></script>
+<script src="./editor.js?v=4.12.2-preview.4-product-delete.1"></script>
 </body>
 </html>

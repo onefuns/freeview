@@ -21,7 +21,18 @@
   function read() {
     try {
       const saved = JSON.parse(localStorage.getItem(key));
-      if (saved && layouts.includes(saved.layout) && Array.isArray(saved.blocks) && saved.products) return saved;
+      if (saved && layouts.includes(saved.layout)) {
+        const blocks = Array.isArray(saved.blocks) && saved.blocks.length && saved.blocks.every(item =>
+          item && typeof item.id === 'string' && typeof item.label === 'string'
+        ) ? saved.blocks : defaults().blocks;
+        const products = saved.products && typeof saved.products === 'object' && !Array.isArray(saved.products)
+          ? Object.fromEntries(Object.entries(saved.products).filter(([id, item]) =>
+            item && id === item.id && typeof item.title === 'string' && Array.isArray(item.options) &&
+            item.options.every(option => option && typeof option.name === 'string')
+          ))
+          : {};
+        return { ...saved, blocks, products };
+      }
     } catch {}
     return null;
   }
